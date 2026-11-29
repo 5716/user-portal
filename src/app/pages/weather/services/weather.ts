@@ -1,5 +1,6 @@
 import { httpResource } from '@angular/common/http';
 import { computed, Service, signal } from '@angular/core';
+import { environment } from '../../../environments/development';
 
 const CITIES = [
   { name: 'თბილისი', lat: 41.72, lon: 44.79 },
@@ -35,7 +36,7 @@ export class WeatherService {
 
   private readonly weatherResource = httpResource<Weather>(
     () =>
-      `https://api.open-meteo.com/v1/forecast?latitude=${this.city().lat}&longitude=${this.city().lon}&current_weather=true&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto`,
+      `${environment.weatherApiUrl}/forecast?latitude=${this.city().lat}&longitude=${this.city().lon}&current_weather=true&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto`,
   );
 
   readonly isLoading = this.weatherResource.isLoading;

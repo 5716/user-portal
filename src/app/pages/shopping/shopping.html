@@ -7,66 +7,84 @@
   </div>
 
   @if (shoppingService.isLoading()) {
-  <nz-skeleton [nzActive]="true" [nzParagraph]="{ rows: 6 }" />
+    <nz-skeleton [nzActive]="true" [nzParagraph]="{ rows: 6 }" />
   } @else {
-  <nz-table #t [nzData]="shoppingService.value()" [nzShowPagination]="false" [nzFrontPagination]="false">
-    <thead>
-      <tr>
-        <th>დასახელება</th>
-        <th class="w-32">ფასი</th>
-        <th class="w-36">BTC</th>
-        <th></th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (product of t.data; track product.id) {
-      <tr>
-        <td>{{ product.title }}</td>
-        <td class="text-right">{{ product.price | currency: 'gel' }}</td>
-        <td class="whitespace-nowrap text-right">{{ product.price | appBtc : cryptoService.btcPrice() }}</td>
-        <td>
-          <button nz-button nzType="primary" nzSize="small" (click)="selected.set(product)">
-            ყიდვა
-          </button>
-        </td>
-      </tr>
-      }
-    </tbody>
-  </nz-table>
+    <nz-table
+      #t
+      [nzData]="shoppingService.value()"
+      [nzShowPagination]="false"
+      [nzFrontPagination]="false"
+    >
+      <thead>
+        <tr>
+          <th>დასახელება</th>
+          <th class="w-32">ფასი</th>
+          <th class="w-36">BTC</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (product of t.data; track product.id) {
+          <tr>
+            <td>{{ product.title }}</td>
+            <td class="text-right">{{ product.price | currency: 'gel' }}</td>
+            <td class="whitespace-nowrap text-right">
+              {{ product.price | appBtc: cryptoService.btcPrice() }}
+            </td>
+            <td>
+              <button nz-button nzType="primary" nzSize="small" (click)="selected.set(product)">
+                ყიდვა
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </nz-table>
   }
 
   @if (purchases().length) {
-  <div class="font-semibold mt-8 mb-3">შენაძენი პროდუქტები</div>
-  <nz-table #o [nzData]="purchases()" [nzShowPagination]="false">
-    <thead>
-      <tr>
-        <th>პროდუქტი</th>
-        <th>გადახდა</th>
-        <th>ფასი</th>
-        <th>თარიღი</th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (r of o.data; track r.id) {
-      <tr>
-        <td>{{ r.title }}</td>
-        <td class="text-center">
-          <nz-icon [nzType]="r.method | appPaymentIcon" nzTheme="outline" />
-        </td>
-        <td class="whitespace-nowrap text-right">{{ r.price | currency: 'gel' }}</td>
-        <td class="whitespace-nowrap">{{ r.date | date: 'dd-MM-yyyy HH:mm:ss' }}</td>
-      </tr>
-      }
-    </tbody>
-  </nz-table>
+    <div class="font-semibold mt-8 mb-3">შენაძენი პროდუქტები</div>
+    <nz-table #o [nzData]="purchases()" [nzShowPagination]="false">
+      <thead>
+        <tr>
+          <th>პროდუქტი</th>
+          <th>გადახდა</th>
+          <th>ფასი</th>
+          <th>თარიღი</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of o.data; track r.id) {
+          <tr>
+            <td>{{ r.title }}</td>
+            <td class="text-center">
+              <nz-icon [nzType]="r.method | appPaymentIcon" nzTheme="outline" />
+            </td>
+            <td class="whitespace-nowrap text-right">{{ r.price | currency: 'gel' }}</td>
+            <td class="whitespace-nowrap">{{ r.date | date: 'dd-MM-yyyy HH:mm:ss' }}</td>
+          </tr>
+        }
+      </tbody>
+    </nz-table>
   }
 </div>
 
-<nz-modal [nzVisible]="selected() !== null" nzTitle="შეძენა" nzOkText="გადახდა" nzCancelText="გაუქმება" nzCentered [nzOkLoading]="paying()" (nzOnOk)="buy()" (nzOnCancel)="selected.set(null)">
+<nz-modal
+  [nzVisible]="selected() !== null"
+  nzTitle="შეძენა"
+  nzOkText="გადახდა"
+  nzCancelText="გაუქმება"
+  nzCentered
+  [nzOkLoading]="paying()"
+  (nzOnOk)="buy()"
+  (nzOnCancel)="selected.set(null)"
+>
   <ng-container *nzModalContent>
     <p class="font-semibold">{{ selected()?.title }}</p>
     <p>{{ selected()?.price | currency: 'gel' }}</p>
-    <p class="mb-4 text-sm text-gray-500">{{ (selected()?.price ?? 0) | appBtc : cryptoService.btcPrice() }}</p>
+    <p class="mb-4 text-sm text-gray-500">
+      {{ selected()?.price ?? 0 | appBtc: cryptoService.btcPrice() }}
+    </p>
 
     <nz-select [(ngModel)]="method" class="w-full">
       <nz-option nzValue="Apple Pay" nzLabel="Apple Pay"></nz-option>

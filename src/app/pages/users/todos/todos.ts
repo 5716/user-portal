@@ -2,6 +2,7 @@ import { httpResource } from '@angular/common/http';
 import { Component, input } from '@angular/core';
 import { NzTableModule } from 'ng-zorro-antd/table';
 import { NzTagModule } from 'ng-zorro-antd/tag';
+import { environment } from '../../../environments/development';
 
 @Component({
   selector: 'app-todos',
@@ -13,7 +14,7 @@ export class Todos {
 
   todosResource = httpResource<PlaceholderTodo[]>(
     () => ({
-      url: `https://jsonplaceholder.typicode.com/todos?userId=${this.id()}`,
+      url: `${environment.placeholderApiUrl}/todos?userId=${this.id()}`,
     }),
     { defaultValue: [] },
   );

@@ -7,10 +7,11 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
   selector: 'app-menu',
   imports: [NzButtonModule, RouterLink, NzIconModule],
   templateUrl: './menu.html',
-  styles: [`
-    .hide-on-mobile-show-on-big-screen {
-
-    }
-    `]
+  styles: [
+    `
+      .hide-on-mobile-show-on-big-screen {
+      }
+    `,
+  ],
 })
-export class Menu { }
+export class Menu {}

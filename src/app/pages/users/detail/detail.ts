@@ -3,6 +3,7 @@ import { Component, inject, input, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
 import { NzPageHeaderModule } from 'ng-zorro-antd/page-header';
 import { NzTabsModule } from 'ng-zorro-antd/tabs';
+import { environment } from '../../../environments/development';
 
 const TABS = ['photos', 'posts', 'todos'];
 
@@ -18,11 +19,9 @@ export class Detail {
   id = input<number>();
   readonly selectedIndex = signal(0);
 
-  private readonly userResource = httpResource<PlaceholderUser>(
-    () => ({
-      url: `https://jsonplaceholder.typicode.com/users/${this.id()}`,
-    }),
-    { defaultValue: {} as PlaceholderUser },
+  private readonly userResource = httpResource<DummyUser>(
+    () => ({ url: `${environment.apiUrl}/users/${this.id()}` }),
+    { defaultValue: {} as DummyUser },
   );
   readonly user = this.userResource.value;
 

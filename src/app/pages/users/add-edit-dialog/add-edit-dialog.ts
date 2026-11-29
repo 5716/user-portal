@@ -11,10 +11,11 @@ import { NzInputModule } from 'ng-zorro-antd/input';
 export class AddEditDialog {
   private fb = inject(FormBuilder);
 
-  user = input<PlaceholderUser | null>(null);
+  user = input<DummyUser | null>(null);
 
   form = this.fb.nonNullable.group({
-    name: ['', Validators.required],
+    firstName: ['', Validators.required],
+    lastName: ['', Validators.required],
     username: ['', Validators.required],
     email: ['', [Validators.required, Validators.email]],
     phone: ['', Validators.minLength(12)],
@@ -28,7 +29,8 @@ export class AddEditDialog {
         return;
       }
       this.form.patchValue({
-        name: u.name,
+        firstName: u.firstName,
+        lastName: u.lastName,
         username: u.username,
         email: u.email,
         phone: u.phone.startsWith('+995 ') ? u.phone.slice(5) : '',

@@ -1,14 +1,22 @@
 <div class="pt-6">
-
   @for (post of postsResource.value().slice(0, 12); track post.id) {
-  <div class="cursor-pointer rounded-lg p-3 -mx-3 hover:bg-gray-500/10" (click)="selected.set(post)">
-    <h2 class="text-lg font-semibold">{{ post.title }}</h2>
-    <p class="text-gray-700 line-clamp-2">{{ post.body }}</p>
-  </div>
+    <div
+      class="cursor-pointer rounded-lg p-3 -mx-3 hover:bg-gray-500/10"
+      (click)="selected.set(post)"
+    >
+      <h2 class="text-lg font-semibold">{{ post.title }}</h2>
+      <p class="text-gray-700 line-clamp-2">{{ post.body }}</p>
+    </div>
   }
 </div>
 
-<nz-modal [nzVisible]="selected() !== null" [nzTitle]="modalTitle()" [nzFooter]="null" nzCentered (nzOnCancel)="selected.set(null)">
+<nz-modal
+  [nzVisible]="selected() !== null"
+  [nzTitle]="modalTitle()"
+  [nzFooter]="null"
+  nzCentered
+  (nzOnCancel)="selected.set(null)"
+>
   <ng-container *nzModalContent>
     <p>{{ selected()?.body }}</p>
   </ng-container>

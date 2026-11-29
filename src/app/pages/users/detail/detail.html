@@ -3,7 +3,7 @@
     class="mb-6"
     (nzBack)="onBack()"
     nzBackIcon
-    [nzTitle]="user().name"
+    [nzTitle]="user().firstName + ' ' + user().lastName"
     [nzSubtitle]="user().email"
   />
 

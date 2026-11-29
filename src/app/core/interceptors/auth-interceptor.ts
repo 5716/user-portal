@@ -1,11 +1,33 @@
-import { HttpInterceptorFn } from '@angular/common/http';
+import { HttpInterceptorFn, HttpRequest } from '@angular/common/http';
+import { inject } from '@angular/core';
+import { Router } from '@angular/router';
+import { catchError, switchMap, throwError } from 'rxjs';
 import { environment } from '../../environments/development';
+import { Auth } from '../services/auth';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
-  const token = localStorage.getItem('user_portal_token');
+  const auth = inject(Auth);
+  const router = inject(Router);
 
-  if (token && req.url.startsWith(environment.apiUrl)) {
-    return next(req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }));
+  if (!req.url.startsWith(environment.apiUrl) || req.url.includes('/auth/')) {
+    return next(req);
   }
-  return next(req);
+
+  const withToken = (r: HttpRequest<unknown>) =>
+    r.clone({ setHeaders: { Authorization: `Bearer ${auth.token()}` } });
+
+  return next(withToken(req)).pipe(
+    catchError((err) => {
+      if (err.status !== 401) return throwError(() => err);
+
+      return auth.refresh().pipe(
+        switchMap(() => next(withToken(req))),
+        catchError((e) => {
+          auth.logout();
+          router.navigate(['/login']);
+          return throwError(() => e);
+        }),
+      );
+    }),
+  );
 };

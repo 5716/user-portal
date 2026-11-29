@@ -7,7 +7,7 @@ interface Product {
   rating: {
     rate: number;
     count: number;
-  }
+  };
 }
 
 // interface Rating {

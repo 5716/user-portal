@@ -1,6 +1,7 @@
 import { httpResource } from '@angular/common/http';
 import { Component, computed, input, signal } from '@angular/core';
 import { NzModalModule } from 'ng-zorro-antd/modal';
+import { environment } from '../../../environments/development';
 
 @Component({
   selector: 'app-user-photos',
@@ -14,14 +15,14 @@ export class UserPhotos {
 
   userResource = httpResource<PlaceholderUser>(
     () => ({
-      url: `https://jsonplaceholder.typicode.com/users/${this.id()}`,
+      url: `${environment.placeholderApiUrl}/users/${this.id()}`,
     }),
     { defaultValue: {} as PlaceholderUser },
   );
 
   photosResource = httpResource<PlaceholderPhoto[]>(
     () => ({
-      url: `https://jsonplaceholder.typicode.com/photos?albumId=${this.id()}`,
+      url: `${environment.placeholderApiUrl}/photos?albumId=${this.id()}`,
     }),
     { defaultValue: [] },
   );

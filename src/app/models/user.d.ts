@@ -23,8 +23,8 @@ interface PlaceholderUser {
 }
 
 interface DummyUser {
-  accessToken: string;
-  refreshToken: string;
+  accessToken?: string;
+  refreshToken?: string;
   id: number;
   username: string;
   email: string;
@@ -32,4 +32,10 @@ interface DummyUser {
   lastName: string;
   gender: string;
   image: string;
+  phone: string;
+}
+
+interface DummyUsersResponse {
+  users: DummyUser[];
+  total: number;
 }

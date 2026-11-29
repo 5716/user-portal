@@ -15,7 +15,6 @@ interface HttpError {
  * Handles timeouts, network errors, and HTTP error responses with user notifications
  */
 export const errorHandlingInterceptor: HttpInterceptorFn = (req, next) => {
-
   const messageService = inject(NzMessageService);
 
   // Determine timeout based on URL
@@ -48,7 +47,6 @@ export const errorHandlingInterceptor: HttpInterceptorFn = (req, next) => {
   );
 };
 
-
 const handleErrorNotification = (error: HttpError, messageService: NzMessageService): void => {
   // // Handle network errors
   if (!error.status || error.status === 0) {
@@ -70,7 +68,10 @@ const handleErrorNotification = (error: HttpError, messageService: NzMessageServ
 
   // Handle server errors (5xx)
   if (error.status >= 500) {
-    messageService.create('error', `სერვერის შეცდომა (${error.status}) - გთხოვთ სცადოთ მოგვიანებით`);
+    messageService.create(
+      'error',
+      `სერვერის შეცდომა (${error.status}) - გთხოვთ სცადოთ მოგვიანებით`,
+    );
     return;
   }
 
@@ -78,10 +79,8 @@ const handleErrorNotification = (error: HttpError, messageService: NzMessageServ
 };
 
 const handleClientError = (error: HttpError, messageService: NzMessageService): void => {
-
   console.log('Client error:', error);
   return;
-
 };
 
 function errorText(status: number) {

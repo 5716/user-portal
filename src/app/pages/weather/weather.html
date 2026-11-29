@@ -33,7 +33,7 @@
         <span class="text-6xl">{{ c.is_day ? '☀️' : '🌙' }}</span>
         <div>
           <p class="text-xl font-semibold">{{ c.is_day ? 'დღეა' : 'ღამეა' }}</p>
-          <p class="text-sm opacity-80">{{ c.time | date: 'HH:mm' }}</p>
+          <p class="text-sm opacity-80">{{ c.time | date: 'dd MMM, HH:mm' }}</p>
         </div>
       </div>
       <div class="flex gap-4 mb-4">

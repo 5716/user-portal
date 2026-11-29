@@ -31,7 +31,12 @@
     <tbody>
       @for (row of userList.data; track row.id) {
         <tr class="cursor-pointer hover:bg-gray-50" (click)="goTo(row.id)">
-          <td class="font-semibold">{{ row.name }}</td>
+          <td class="font-semibold">
+            <div class="flex items-center gap-2">
+              <nz-avatar nzSize="small" [nzSrc]="row.image" nzIcon="user" />
+              {{ row.firstName }} {{ row.lastName }}
+            </div>
+          </td>
           <td>{{ row.email }}</td>
           <td>
             <nz-icon nzType="{{ row.id | vPipe: status() }}" nzTheme="outline" />

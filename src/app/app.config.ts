@@ -17,10 +17,11 @@ registerLocaleData(en);
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes),
+    provideRouter(routes, withComponentInputBinding(), withViewTransitions()),
     provideNzI18n(en_US),
     provideNzDateFnsAdapter(),
-    provideHttpClient(withInterceptors([loadingInterceptor, authInterceptor, errorHandlingInterceptor])),
-    provideRouter([], withComponentInputBinding(), withViewTransitions()),
+    provideHttpClient(
+      withInterceptors([loadingInterceptor, authInterceptor, errorHandlingInterceptor]),
+    ),
   ],
 };

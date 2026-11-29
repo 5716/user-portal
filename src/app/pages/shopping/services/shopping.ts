@@ -1,10 +1,11 @@
 import { httpResource } from '@angular/common/http';
 import { Service } from '@angular/core';
+import { environment } from '../../../environments/development';
 
 @Service({ autoProvided: false })
 export class ShoppingService {
   private readonly productsResource = httpResource<Product[]>(
-    () => 'https://fakestoreapi.com/products?limit=10',
+    () => `${environment.shopApiUrl}/products?limit=10`,
     { defaultValue: [] },
   );
 

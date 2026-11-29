@@ -1,8 +1,15 @@
 <form nz-form [formGroup]="form" nzLayout="vertical">
   <nz-form-item>
-    <nz-form-label nzRequired>სრული სახელი</nz-form-label>
+    <nz-form-label nzRequired>სახელი</nz-form-label>
     <nz-form-control nzErrorTip="შეიყვანე სახელი">
-      <input nz-input formControlName="name" />
+      <input nz-input formControlName="firstName" />
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-form-item>
+    <nz-form-label nzRequired>გვარი</nz-form-label>
+    <nz-form-control nzErrorTip="შეიყვანე გვარი">
+      <input nz-input formControlName="lastName" />
     </nz-form-control>
   </nz-form-item>
 

@@ -10,6 +10,7 @@ import { NzTableModule } from 'ng-zorro-antd/table';
 import { VPipe } from '../../../shared/pipes/pipes';
 import { AddEditDialog } from '../add-edit-dialog/add-edit-dialog';
 import { UsersService } from '../services/users';
+import { NzAvatarModule } from 'ng-zorro-antd/avatar';
 
 @Component({
   imports: [
@@ -22,6 +23,7 @@ import { UsersService } from '../services/users';
     NzPageHeaderExtraDirective,
     VPipe,
     NzSkeletonModule,
+    NzAvatarModule,
   ],
   selector: 'app-list',
   templateUrl: './list.html',
@@ -36,7 +38,7 @@ export class List {
   dialog = viewChild(AddEditDialog);
   showModal = signal(false);
   saving = signal(false);
-  editing = signal<PlaceholderUser | null>(null);
+  editing = signal<DummyUser | null>(null);
   modalTitle = computed(() => (this.editing() ? 'რედაქტირება' : 'ახალი მომხმარებელი'));
 
   status = computed(() => Math.floor(Math.random() * this.usersService.users().length));
@@ -46,7 +48,7 @@ export class List {
     this.showModal.set(true);
   }
 
-  openEdit(user: PlaceholderUser) {
+  openEdit(user: DummyUser) {
     this.editing.set(user);
     this.showModal.set(true);
   }
