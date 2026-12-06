@@ -6,12 +6,13 @@ import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { filter, map } from 'rxjs';
 import { Auth } from '../../../core/services/auth';
+import { Theme } from '../../../core/services/theme';
 import { Menu } from '../menu/menu';
 
 @Component({
   selector: 'app-header',
   imports: [NzIconModule, NzButtonModule, NzAvatarModule, Menu],
-  host: { class: 'flex items-center gap-4 bg-[rgb(60,60,60)] p-2' },
+  host: { class: 'flex items-center gap-4 bg-[#001529] p-2' },
   template: `
     <div class="mr-auto flex items-center gap-2 text-white">
       <nz-avatar [nzSrc]="user()?.image" nzIcon="user" />
@@ -25,6 +26,10 @@ import { Menu } from '../menu/menu';
 
     <app-menu></app-menu>
 
+    <button nz-button nzGhost (click)="theme.toggle()">
+      <nz-icon nzType="bulb" [nzTheme]="theme.dark() ? 'fill' : 'outline'" />
+    </button>
+
     <button nz-button nzDanger nzGhost (click)="logout()">
       {{ user() ? user()?.firstName + ' ' + user()?.lastName : '' }}
       <nz-icon nzType="logout" nzTheme="outline" />
@@ -35,6 +40,7 @@ export class Header {
   private auth = inject(Auth);
   private router = inject(Router);
 
+  theme = inject(Theme);
   user = this.auth.loggedUser;
 
   url = toSignal(

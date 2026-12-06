@@ -1,6 +1,7 @@
 <nz-page-header class="mb-6" nzTitle="მომხმარებლები">
   <nz-page-header-extra>
     <div class="flex gap-2">
+      <input nz-input class="!w-56" [formControl]="searchControl" placeholder="ძებნა სახელით..." />
       <button nz-button (click)="openAdd()">
         <nz-icon nzType="user-add" nzTheme="outline" />დამატება
       </button>
@@ -17,20 +18,23 @@
   <nz-table
     #userList
     [nzData]="usersService.users()"
-    [nzShowPagination]="false"
     [nzFrontPagination]="false"
+    [nzTotal]="usersService.total()"
+    [nzPageSize]="usersService.pageSize"
+    [nzPageIndex]="usersService.page()"
+    (nzPageIndexChange)="usersService.page.set($event)"
   >
     <thead>
       <tr>
         <th>სრული სახელი</th>
         <th>ელ-ფოსტა</th>
         <th nzWidth="140px">ვერიფიკაცია</th>
-        <th nzWidth="50px"></th>
+        <th nzWidth="90px"></th>
       </tr>
     </thead>
     <tbody>
       @for (row of userList.data; track row.id) {
-        <tr class="cursor-pointer hover:bg-gray-50" (click)="goTo(row.id)">
+        <tr class="cursor-pointer hover:bg-gray-500/10" (click)="goTo(row.id)">
           <td class="font-semibold">
             <div class="flex items-center gap-2">
               <nz-avatar nzSize="small" [nzSrc]="row.image" nzIcon="user" />
@@ -44,6 +48,19 @@
           <td (click)="$event.stopPropagation()">
             <button nz-button nzType="text" nzSize="small" (click)="openEdit(row)">
               <nz-icon nzType="edit" nzTheme="outline" />
+            </button>
+            <button
+              nz-button
+              nzType="text"
+              nzSize="small"
+              nzDanger
+              nz-popconfirm
+              nzPopconfirmTitle="ნამდვილად გსურთ მომხმარებლის წაშლა?"
+              nzOkText="დიახ"
+              nzCancelText="არა"
+              (nzOnConfirm)="remove(row)"
+            >
+              <nz-icon nzType="delete" nzTheme="outline" />
             </button>
           </td>
         </tr>

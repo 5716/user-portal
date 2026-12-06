@@ -1,6 +1,8 @@
 import { httpResource } from '@angular/common/http';
-import { computed, Service, signal } from '@angular/core';
+import { computed, effect, Service, signal } from '@angular/core';
 import { environment } from '../../../environments/development';
+
+const CITY_KEY = 'user_portal_city';
 
 const CITIES = [
   { name: 'თბილისი', lat: 41.72, lon: 44.79 },
@@ -28,7 +30,11 @@ const CITIES = [
 @Service({ autoProvided: false })
 export class WeatherService {
   readonly cities = CITIES;
-  readonly cityName = signal('თბილისი');
+  readonly cityName = signal(localStorage.getItem(CITY_KEY) ?? 'თბილისი');
+
+  constructor() {
+    effect(() => localStorage.setItem(CITY_KEY, this.cityName()));
+  }
 
   private readonly city = computed(
     () => this.cities.find((c) => c.name === this.cityName()) ?? this.cities[0],
