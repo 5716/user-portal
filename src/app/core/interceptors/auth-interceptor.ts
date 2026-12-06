@@ -9,7 +9,11 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const auth = inject(Auth);
   const router = inject(Router);
 
-  if (!req.url.startsWith(environment.apiUrl) || req.url.includes('/auth/')) {
+  if (
+    !req.url.startsWith(environment.apiUrl) ||
+    req.url.includes('/auth/login') ||
+    req.url.includes('/auth/refresh')
+  ) {
     return next(req);
   }
 
