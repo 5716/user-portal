@@ -2,6 +2,23 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+input:is(:-webkit-autofill, :autofill) {
+  /* * The 'box-shadow' trick overrides the autofill background color.
+   * A large inset shadow is used to cover the entire input area.
+   */
+  -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
+  box-shadow: 0 0 0px 1000px #ffffff inset !important;
+
+  /* * '-webkit-text-fill-color' is needed to override the text color
+   * in Chromium-based browsers when autofilled.
+   */
+  -webkit-text-fill-color: #000000 !important;
+
+  /* Other styles that work normally: */
+  /* border: 1px solid red !important; */
+  /* padding: 10px; */
+}
+
 html.dark body {
   background-color: #262626;
 }
@@ -18,4 +35,21 @@ html.dark .ant-table-thead > tr > th {
 
 html.dark app-header {
   background-color: #1a1a1a;
+}
+/* Autofill styles for input fields */
+html.dark input:is(:-webkit-autofill, :autofill) {
+  /* * The 'box-shadow' trick overrides the autofill background color.
+   * A large inset shadow is used to cover the entire input area.
+   */
+  -webkit-box-shadow: 0 0 0px 1000px #2f2f2f inset !important;
+  box-shadow: 0 0 0px 1000px #2f2f2f inset !important;
+
+  /* * '-webkit-text-fill-color' is needed to override the text color
+   * in Chromium-based browsers when autofilled.
+   */
+  -webkit-text-fill-color: #ffffff !important;
+
+  /* Other styles that work normally: */
+  /* border: 1px solid red !important; */
+  /* padding: 10px; */
 }
