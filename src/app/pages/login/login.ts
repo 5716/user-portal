@@ -13,28 +13,35 @@ import { Auth } from '../../core/services/auth';
   templateUrl: './login.html',
 })
 export class Login implements OnInit {
-  ngOnInit(): void {
-    this.auth.logout();
-  }
-
   private fb = inject(FormBuilder);
   private router = inject(Router);
   private auth = inject(Auth);
 
   error = signal('');
+  loading = signal(false);
 
   form = this.fb.nonNullable.group({
     username: ['', Validators.required],
     password: ['', [Validators.required, Validators.minLength(6)]],
   });
 
+  ngOnInit(): void {
+    this.auth.logout();
+  }
+
   submit() {
     if (this.form.invalid) return;
     const { username, password } = this.form.getRawValue();
 
+    this.error.set('');
+    this.loading.set(true);
+
     this.auth.login(username, password).subscribe({
       next: () => this.router.navigate(['/']),
-      error: () => this.error.set('მომხმარებელი ან პაროლი არასწორია'),
+      error: () => {
+        this.loading.set(false);
+        this.error.set('მომხმარებელი ან პაროლი არასწორია');
+      },
     });
   }
 }

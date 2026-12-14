@@ -23,7 +23,11 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadComponent: () => import('./pages/users/detail/detail').then((m) => m.Detail),
     children: [
-      { path: '', redirectTo: 'photos', pathMatch: 'full' },
+      { path: '', redirectTo: 'profile', pathMatch: 'full' },
+      {
+        path: 'profile',
+        loadComponent: () => import('./pages/users/profile/profile').then((m) => m.Profile),
+      },
       {
         path: 'photos',
         loadComponent: () => import('./pages/users/photos/user-photos').then((m) => m.UserPhotos),

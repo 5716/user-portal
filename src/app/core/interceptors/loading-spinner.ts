@@ -8,6 +8,8 @@ export class LoadingSpinner {
 }
 
 export const loadingInterceptor: HttpInterceptorFn = (req, next) => {
+  if (req.url.includes('/auth/login')) return next(req);
+
   const loadingSpinner = inject(LoadingSpinner);
   loadingSpinner.count.update((n) => n + 1);
   return next(req).pipe(finalize(() => loadingSpinner.count.update((n) => n - 1)));

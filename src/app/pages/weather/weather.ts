@@ -28,6 +28,7 @@ export class WeatherPage {
 
   cities = this.weatherService.cities;
   cityName = this.weatherService.cityName;
+  mapUrl = this.weatherService.mapUrl;
   isLoading = this.weatherService.isLoading;
   weather = this.weatherService.weather;
   current = this.weatherService.current;

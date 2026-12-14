@@ -12,6 +12,9 @@
           <nz-option [nzValue]="c.name" [nzLabel]="c.name"></nz-option>
         }
       </nz-select>
+      <a nz-button [href]="mapUrl()" target="_blank" rel="noopener noreferrer">
+        <nz-icon nzType="environment" nzTheme="outline" />რუკაზე
+      </a>
     </div>
     <button nz-button (click)="reload()">
       <nz-icon nzType="reload" nzTheme="outline" />განახლება

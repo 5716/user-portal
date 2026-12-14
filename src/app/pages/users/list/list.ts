@@ -110,6 +110,6 @@ export class List {
   }
 
   goTo(id: number) {
-    this.router.navigate(['/users', id, 'photos']);
+    this.router.navigate(['/users', id, 'profile']);
   }
 }

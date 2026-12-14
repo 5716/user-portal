@@ -1,0 +1,168 @@
+@if (isLoading()) {
+  <nz-skeleton [nzActive]="true" [nzParagraph]="{ rows: 8 }" />
+} @else if (userResource.error()) {
+  <p class="text-gray-500">მონაცემები ვერ მოიძებნა</p>
+} @else if (user(); as u) {
+  <div class="flex flex-col gap-6">
+    <div class="flex items-center gap-4">
+      <nz-avatar [nzSize]="64" [nzSrc]="u.image" nzIcon="user" />
+      <div>
+        <p class="text-lg font-semibold">{{ u.firstName }} {{ u.lastName }}</p>
+        <nz-tag>{{ u.role }}</nz-tag>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 [&_.ant-descriptions-item-label]:w-48">
+      <!-- 1. პირადი ინფორმაცია -->
+      <section class="rounded-lg border border-gray-500/20 p-4">
+        <div class="mb-3 flex min-h-6 items-center">
+          <h3 class="font-semibold">პირადი ინფორმაცია</h3>
+        </div>
+        <nz-descriptions nzBordered nzSize="small" [nzColumn]="1">
+          <nz-descriptions-item nzTitle="მომხმარებლის სახელი">{{
+            u.username
+          }}</nz-descriptions-item>
+          <nz-descriptions-item nzTitle="ქორწინებამდელი გვარი">{{
+            u.maidenName
+          }}</nz-descriptions-item>
+          <nz-descriptions-item nzTitle="ასაკი">{{ u.age }}</nz-descriptions-item>
+          <nz-descriptions-item nzTitle="სქესი">
+            {{ u.gender === 'male' ? 'მამრობითი' : 'მდედრობითი' }}
+          </nz-descriptions-item>
+          <nz-descriptions-item nzTitle="დაბადების თარიღი">
+            {{ u.birthDate | date: 'dd-MM-yyyy' }}
+          </nz-descriptions-item>
+          <nz-descriptions-item nzTitle="ტელეფონი">{{ u.phone }}</nz-descriptions-item>
+        </nz-descriptions>
+      </section>
+
+      <!-- 2. გარეგნობა -->
+      <section class="rounded-lg border border-gray-500/20 p-4">
+        <div class="mb-3 flex min-h-6 items-center">
+          <h3 class="font-semibold">გარეგნობა</h3>
+        </div>
+        <nz-descriptions nzBordered nzSize="small" [nzColumn]="1">
+          <nz-descriptions-item nzTitle="სიმაღლე">{{ u.height }} სმ</nz-descriptions-item>
+          <nz-descriptions-item nzTitle="წონა">{{ u.weight }} კგ</nz-descriptions-item>
+          <nz-descriptions-item nzTitle="თვალის ფერი">{{ u.eyeColor }}</nz-descriptions-item>
+          <nz-descriptions-item nzTitle="თმის ფერი">{{ u.hair.color }}</nz-descriptions-item>
+          <nz-descriptions-item nzTitle="თმის ტიპი">{{ u.hair.type }}</nz-descriptions-item>
+          <nz-descriptions-item nzTitle="სისხლის ჯგუფი">{{ u.bloodGroup }}</nz-descriptions-item>
+        </nz-descriptions>
+      </section>
+
+      <!-- 3. კონტაქტი და მისამართი -->
+      <section class="rounded-lg border border-gray-500/20 p-4">
+        <div class="mb-3 flex min-h-6 items-center">
+          <h3 class="font-semibold">კონტაქტი და მისამართი</h3>
+        </div>
+        <nz-descriptions nzBordered nzSize="small" [nzColumn]="1">
+          <nz-descriptions-item nzTitle="ელ-ფოსტა">{{ u.email }}</nz-descriptions-item>
+          <nz-descriptions-item nzTitle="ქვეყანა">{{ u.address.country }}</nz-descriptions-item>
+          <nz-descriptions-item nzTitle="შტატი">{{ u.address.state }}</nz-descriptions-item>
+          <nz-descriptions-item nzTitle="ქალაქი">{{ u.address.city }}</nz-descriptions-item>
+          <nz-descriptions-item nzTitle="Zip კოდი">{{ u.address.postalCode }}</nz-descriptions-item>
+          <nz-descriptions-item nzTitle="მისამართი">{{ u.address.address }}</nz-descriptions-item>
+        </nz-descriptions>
+      </section>
+
+      <!-- 4. სამუშაო და განათლება -->
+      <section class="rounded-lg border border-gray-500/20 p-4">
+        <div class="mb-3 flex min-h-6 items-center">
+          <h3 class="font-semibold">სამუშაო და განათლება</h3>
+        </div>
+        <nz-descriptions nzBordered nzSize="small" [nzColumn]="1">
+          <nz-descriptions-item nzTitle="სამუშაო ადგილი">{{ u.company.name }}</nz-descriptions-item>
+          <nz-descriptions-item nzTitle="განყოფილება">{{
+            u.company.department
+          }}</nz-descriptions-item>
+          <nz-descriptions-item nzTitle="თანამდებობა">{{ u.company.title }}</nz-descriptions-item>
+          <nz-descriptions-item nzTitle="სამუშაო ქალაქი">{{
+            u.company.address.city
+          }}</nz-descriptions-item>
+          <nz-descriptions-item nzTitle="სამუშაო მისამართი">{{
+            u.company.address.address
+          }}</nz-descriptions-item>
+          <nz-descriptions-item nzTitle="უნივერსიტეტი">{{ u.university }}</nz-descriptions-item>
+        </nz-descriptions>
+      </section>
+
+      <!-- 5. უსაფრთხოება -->
+      <section class="rounded-lg border border-gray-500/20 p-4">
+        <div class="mb-3 flex min-h-6 items-center justify-between">
+          <h3 class="font-semibold">უსაფრთხოება</h3>
+          <button nz-button nzSize="small" (click)="showSecurity.set(!showSecurity())">
+            <nz-icon [nzType]="showSecurity() ? 'eye-invisible' : 'eye'" nzTheme="outline" />
+            {{ showSecurity() ? 'დამალვა' : 'ჩვენება' }}
+          </button>
+        </div>
+        <nz-descriptions nzBordered nzSize="small" [nzColumn]="1">
+          <nz-descriptions-item nzTitle="IP მისამართი">{{
+            mask(u.ip, showSecurity())
+          }}</nz-descriptions-item>
+          <nz-descriptions-item nzTitle="MAC მისამართი">{{
+            mask(u.macAddress, showSecurity())
+          }}</nz-descriptions-item>
+          <nz-descriptions-item nzTitle="SSN">{{
+            mask(u.ssn, showSecurity())
+          }}</nz-descriptions-item>
+          <nz-descriptions-item nzTitle="EIN">{{
+            mask(u.ein, showSecurity())
+          }}</nz-descriptions-item>
+          <nz-descriptions-item nzTitle="კოორდინატები">
+            @if (showSecurity()) {
+              <a
+                [href]="
+                  'https://www.google.com/maps?q=' +
+                  u.address.coordinates.lat +
+                  ',' +
+                  u.address.coordinates.lng
+                "
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {{ u.address.coordinates.lat }}, {{ u.address.coordinates.lng }}
+              </a>
+            } @else {
+              ••••••••
+            }
+          </nz-descriptions-item>
+          <nz-descriptions-item nzTitle="მოწყობილობა">
+            <span class="break-all">{{ mask(u.userAgent, showSecurity()) }}</span>
+          </nz-descriptions-item>
+        </nz-descriptions>
+      </section>
+
+      <!-- 6. ფინანსები -->
+      <section class="rounded-lg border border-gray-500/20 p-4">
+        <div class="mb-3 flex min-h-6 items-center justify-between">
+          <h3 class="font-semibold">ფინანსები</h3>
+          <button nz-button nzSize="small" (click)="showBank.set(!showBank())">
+            <nz-icon [nzType]="showBank() ? 'eye-invisible' : 'eye'" nzTheme="outline" />
+            {{ showBank() ? 'დამალვა' : 'ჩვენება' }}
+          </button>
+        </div>
+        <nz-descriptions nzBordered nzSize="small" [nzColumn]="1">
+          <nz-descriptions-item nzTitle="ბარათი"
+            >{{ u.bank.cardType }} ({{ u.bank.currency }})</nz-descriptions-item
+          >
+          <nz-descriptions-item nzTitle="ბარათის ნომერი">{{
+            mask(u.bank.cardNumber, showBank())
+          }}</nz-descriptions-item>
+          <nz-descriptions-item nzTitle="ვადა">{{
+            mask(u.bank.cardExpire, showBank())
+          }}</nz-descriptions-item>
+          <nz-descriptions-item nzTitle="IBAN">
+            <span class="break-all">{{ mask(u.bank.iban, showBank()) }}</span>
+          </nz-descriptions-item>
+          <nz-descriptions-item nzTitle="კრიპტოვალუტა"
+            >{{ u.crypto.coin }} ({{ u.crypto.network }})</nz-descriptions-item
+          >
+          <nz-descriptions-item nzTitle="კრიპტოვალუტის საფულე">
+            <span class="break-all">{{ mask(u.crypto.wallet, showBank()) }}</span>
+          </nz-descriptions-item>
+        </nz-descriptions>
+      </section>
+    </div>
+  </div>
+}

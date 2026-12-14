@@ -5,7 +5,7 @@ import { NzPageHeaderModule } from 'ng-zorro-antd/page-header';
 import { NzTabsModule } from 'ng-zorro-antd/tabs';
 import { environment } from '../../../environments/development';
 
-const TABS = ['photos', 'posts', 'todos'];
+const TABS = ['profile', 'photos', 'posts', 'todos'];
 
 @Component({
   selector: 'app-user-detail',
@@ -17,7 +17,7 @@ export class Detail {
   private route = inject(ActivatedRoute);
 
   id = input<number>();
-  readonly selectedIndex = signal(0);
+  readonly selectedIndex = signal(Math.max(0, TABS.indexOf(this.router.url.split('/')[3])));
 
   private readonly userResource = httpResource<DummyUser>(
     () => ({ url: `${environment.apiUrl}/users/${this.id()}` }),

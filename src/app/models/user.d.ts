@@ -39,3 +39,41 @@ interface DummyUsersResponse {
   users: DummyUser[];
   total: number;
 }
+
+interface DummyAddress {
+  address: string;
+  city: string;
+  state: string;
+  stateCode: string;
+  postalCode: string;
+  country: string;
+  coordinates: { lat: number; lng: number };
+}
+
+interface DummyUserFull extends DummyUser {
+  maidenName: string;
+  age: number;
+  birthDate: string;
+  bloodGroup: string;
+  height: number;
+  weight: number;
+  eyeColor: string;
+  hair: { color: string; type: string };
+  ip: string;
+  macAddress: string;
+  userAgent: string;
+  ssn: string;
+  ein: string;
+  role: string;
+  university: string;
+  address: DummyAddress;
+  company: { department: string; name: string; title: string; address: DummyAddress };
+  bank: {
+    cardExpire: string;
+    cardNumber: string;
+    cardType: string;
+    currency: string;
+    iban: string;
+  };
+  crypto: { coin: string; wallet: string; network: string };
+}

@@ -40,6 +40,10 @@ export class WeatherService {
     () => this.cities.find((c) => c.name === this.cityName()) ?? this.cities[0],
   );
 
+  readonly mapUrl = computed(
+    () => `https://www.google.com/maps?q=${this.city().lat},${this.city().lon}`,
+  );
+
   private readonly weatherResource = httpResource<Weather>(
     () =>
       `${environment.weatherApiUrl}/forecast?latitude=${this.city().lat}&longitude=${this.city().lon}&current_weather=true&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto`,

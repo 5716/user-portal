@@ -12,7 +12,7 @@ import { Menu } from '../menu/menu';
 @Component({
   selector: 'app-header',
   imports: [NzIconModule, NzButtonModule, NzAvatarModule, Menu],
-  host: { class: 'flex items-center gap-4 bg-[#001529] p-2' },
+  host: { class: 'flex items-center gap-4 bg-[#0F4999] p-2' },
   template: `
     <div class="mr-auto flex items-center gap-2 text-white">
       <nz-avatar [nzSrc]="user()?.image" nzIcon="user" />
