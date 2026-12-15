@@ -12,29 +12,36 @@ import { Menu } from '../menu/menu';
 @Component({
   selector: 'app-header',
   imports: [NzIconModule, NzButtonModule, NzAvatarModule, Menu],
-  host: { class: 'flex items-center gap-4 bg-[#0F4999] p-2' },
+  host: { class: 'flex items-center bg-[#0F4999] p-2' },
   template: `
     <div class="mr-auto flex items-center gap-2 text-white">
       <nz-avatar [nzSrc]="user()?.image" nzIcon="user" />
-      <div class="flex flex-col leading-tight">
+      <!-- <div class="flex flex-col leading-tight">
         <span>{{ user()?.firstName }} {{ user()?.lastName }}</span>
         @if (url() === '/users') {
           <span class="text-xs text-gray-400">{{ user()?.email }}</span>
         }
-      </div>
+      </div> -->
+      THE PORTAL
     </div>
 
     <app-menu></app-menu>
 
-    <button nz-button nzGhost (click)="theme.toggle()">
-      <nz-icon nzType="bulb" [nzTheme]="theme.dark() ? 'fill' : 'outline'" />
-    </button>
-
-    <button nz-button nzDanger nzGhost (click)="logout()">
-      {{ user() ? user()?.firstName + ' ' + user()?.lastName : '' }}
-      <nz-icon nzType="logout" nzTheme="outline" />
-    </button>
-  `,
+    <div class="flex items-center gap-2">
+      <button nz-button nzGhost (click)="theme.toggle()">
+        <nz-icon nzType="bulb" [nzTheme]="theme.dark() ? 'fill' : 'outline'" />
+      </button>
+      <!-- hide on small screens, show on medium and larger screens -->
+      <button nz-button nzDanger nzGhost (click)="logout()" class="!hidden md:!block">
+        {{ user() ? user()?.firstName + ' ' + user()?.lastName : '' }}
+        <nz-icon nzType="logout" nzTheme="outline" />
+      </button>
+      <!-- hide on medium and larger screens, show on small screens -->
+      <button nz-button nzDanger nzGhost (click)="logout()" class="!block md:!hidden">
+        <nz-icon nzType="logout" nzTheme="outline" />
+      </button>
+    </div>
+`,
 })
 export class Header {
   private auth = inject(Auth);
