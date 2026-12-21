@@ -17,9 +17,9 @@ import { Menu } from '../menu/menu';
     <div class="mr-auto flex items-center gap-2 text-white">
       <nz-avatar [nzSrc]="user()?.image" nzIcon="user" />
       <span class="text-xl font-extrabold tracking-tight text-white drop-shadow-md sm:text-2xl">
-        Portal<span
+        Digital<span
           class="ml-1 bg-linear-to-r from-cyan-300 to-blue-200 bg-clip-text text-transparent"
-          >Hub</span
+          >Portal</span
         >
       </span>
     </div>
