@@ -1,4 +1,4 @@
-<div class="max-w-3xl mx-auto p-2">
+<div class="mx-auto w-full max-w-6xl p-3 md:p-6 2xl:max-w-7xl">
   <div class="flex items-center justify-between mb-6 md:mb-8">
     <h1 class="h-10 flex items-center text-xl font-semibold">ონლაინ შოპინგი</h1>
     <button nz-button (click)="reload()">
@@ -7,64 +7,61 @@
   </div>
 
   @if (shoppingService.isLoading()) {
-  <nz-skeleton [nzActive]="true" [nzParagraph]="{ rows: 6 }" />
+    <nz-skeleton [nzActive]="true" [nzParagraph]="{ rows: 6 }" />
   } @else {
-  <nz-table #t [nzData]="shoppingService.value()" [nzShowPagination]="false" [nzFrontPagination]="false">
-    <thead>
-      <tr>
-        <th>დასახელება</th>
-        <th class="w-32">ფასი</th>
-        <th class="w-36">BTC</th>
-        <th></th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (product of t.data; track product.id) {
-      <tr>
-        <td>{{ product.title }}</td>
-        <td class="text-right">{{ product.price | currency: 'gel' }}</td>
-        <td class="whitespace-nowrap text-right">
-          {{ product.price | appBtc: cryptoService.btcPrice() }}
-        </td>
-        <td>
-          <button nz-button nzType="primary" nzSize="small" (click)="selected.set(product)">
-            ყიდვა
-          </button>
-        </td>
-      </tr>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 lg:gap-6">
+      @for (product of shoppingService.value(); track product.id) {
+        <div class="flex flex-col justify-between gap-4 rounded-xl border border-gray-500/30 p-4">
+          <p class="font-semibold line-clamp-2">{{ product.title }}</p>
+          <div>
+            <p class="text-lg">{{ product.price | currency: 'gel' }}</p>
+            <p class="text-sm text-gray-500">
+              {{ product.price | appBtc: cryptoService.btcPrice() }}
+            </p>
+          </div>
+          <button nz-button nzType="primary" nzBlock (click)="selected.set(product)">ყიდვა</button>
+        </div>
       }
-    </tbody>
-  </nz-table>
+    </div>
   }
 
   @if (purchases().length) {
-  <div class="font-semibold mt-8 mb-3">შენაძენი პროდუქტები</div>
-  <nz-table #o [nzData]="purchases()" [nzShowPagination]="false">
-    <thead>
-      <tr>
-        <th>პროდუქტი</th>
-        <th>გადახდა</th>
-        <th>ფასი</th>
-        <th>თარიღი</th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (r of o.data; track r.id) {
-      <tr>
-        <td>{{ r.title }}</td>
-        <td class="text-center">
-          <nz-icon [nzType]="r.method | appPaymentIcon" nzTheme="outline" />
-        </td>
-        <td class="whitespace-nowrap text-right">{{ r.price | currency: 'gel' }}</td>
-        <td class="whitespace-nowrap">{{ r.date | date: 'dd-MM-yyyy HH:mm:ss' }}</td>
-      </tr>
-      }
-    </tbody>
-  </nz-table>
+    <div class="font-semibold mt-8 mb-3">შენაძენი პროდუქტები</div>
+    <nz-table #o [nzData]="purchases()" [nzShowPagination]="false" [nzScroll]="{ x: '520px' }">
+      <thead>
+        <tr>
+          <th>პროდუქტი</th>
+          <th>გადახდა</th>
+          <th>ფასი</th>
+          <th>თარიღი</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of o.data; track r.id) {
+          <tr>
+            <td>{{ r.title }}</td>
+            <td class="text-center">
+              <nz-icon [nzType]="r.method | appPaymentIcon" nzTheme="outline" />
+            </td>
+            <td class="whitespace-nowrap text-right">{{ r.price | currency: 'gel' }}</td>
+            <td class="whitespace-nowrap">{{ r.date | date: 'dd-MM-yyyy HH:mm:ss' }}</td>
+          </tr>
+        }
+      </tbody>
+    </nz-table>
   }
 </div>
 
-<nz-modal [nzVisible]="selected() !== null" nzTitle="შეძენა" nzOkText="გადახდა" nzCancelText="გაუქმება" nzCentered [nzOkLoading]="paying()" (nzOnOk)="buy()" (nzOnCancel)="selected.set(null)">
+<nz-modal
+  [nzVisible]="selected() !== null"
+  nzTitle="შეძენა"
+  nzOkText="გადახდა"
+  nzCancelText="გაუქმება"
+  nzCentered
+  [nzOkLoading]="paying()"
+  (nzOnOk)="buy()"
+  (nzOnCancel)="selected.set(null)"
+>
   <ng-container *nzModalContent>
     <p class="font-semibold">{{ selected()?.title }}</p>
     <p>{{ selected()?.price | currency: 'gel' }}</p>

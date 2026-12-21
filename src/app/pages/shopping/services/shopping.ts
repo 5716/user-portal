@@ -5,7 +5,7 @@ import { environment } from '../../../environments/development';
 @Service({ autoProvided: false })
 export class ShoppingService {
   private readonly productsResource = httpResource<Product[]>(
-    () => `${environment.shopApiUrl}/products?limit=10`,
+    () => `${environment.shopApiUrl}/products?limit=12`,
     { defaultValue: [] },
   );
 

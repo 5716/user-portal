@@ -12,36 +12,32 @@ import { Menu } from '../menu/menu';
 @Component({
   selector: 'app-header',
   imports: [NzIconModule, NzButtonModule, NzAvatarModule, Menu],
-  host: { class: 'flex items-center bg-[#0F4999] p-2' },
+  host: { class: 'flex flex-wrap items-center gap-x-2 gap-y-1 bg-[#0F4999] p-2' },
   template: `
     <div class="mr-auto flex items-center gap-2 text-white">
       <nz-avatar [nzSrc]="user()?.image" nzIcon="user" />
-      <!-- <div class="flex flex-col leading-tight">
-        <span>{{ user()?.firstName }} {{ user()?.lastName }}</span>
-        @if (url() === '/users') {
-          <span class="text-xs text-gray-400">{{ user()?.email }}</span>
-        }
-      </div> -->
-      THE PORTAL
+      <span class="text-xl font-extrabold tracking-tight text-white drop-shadow-md sm:text-2xl">
+        Portal<span
+          class="ml-1 bg-linear-to-r from-cyan-300 to-blue-200 bg-clip-text text-transparent"
+          >Hub</span
+        >
+      </span>
     </div>
 
-    <app-menu></app-menu>
+    <app-menu class="order-last w-full sm:order-none sm:w-auto"></app-menu>
 
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-1 sm:gap-2">
       <button nz-button nzGhost (click)="theme.toggle()">
         <nz-icon nzType="bulb" [nzTheme]="theme.dark() ? 'fill' : 'outline'" />
       </button>
-      <!-- hide on small screens, show on medium and larger screens -->
-      <button nz-button nzDanger nzGhost (click)="logout()" class="!hidden md:!block">
-        {{ user() ? user()?.firstName + ' ' + user()?.lastName : '' }}
-        <nz-icon nzType="logout" nzTheme="outline" />
-      </button>
-      <!-- hide on medium and larger screens, show on small screens -->
-      <button nz-button nzDanger nzGhost (click)="logout()" class="!block md:!hidden">
+      <button nz-button nzDanger nzGhost (click)="logout()">
+        <span class="hidden lg:inline">
+          {{ user() ? user()?.firstName + ' ' + user()?.lastName : '' }}
+        </span>
         <nz-icon nzType="logout" nzTheme="outline" />
       </button>
     </div>
-`,
+  `,
 })
 export class Header {
   private auth = inject(Auth);

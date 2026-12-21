@@ -53,3 +53,9 @@ html.dark input:is(:-webkit-autofill, :autofill) {
   /* border: 1px solid red !important; */
   /* padding: 10px; */
 }
+
+@media (max-width: 639px) {
+  app-header .ant-btn {
+    padding-inline: 10px;
+  }
+}
