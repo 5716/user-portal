@@ -13,7 +13,9 @@
       }
     </nz-select>
     <a nz-button [href]="mapUrl()" target="_blank" rel="noopener noreferrer" class="order-3">
-      <nz-icon nzType="environment" nzTheme="outline" /><span class="hidden sm:inline">რუკაზე</span>
+      <nz-icon nzType="environment" nzTheme="outline" /><span class="!hidden sm:inline"
+        >რუკაზე</span
+      >
     </a>
     <button nz-button (click)="reload()">
       <nz-icon nzType="reload" nzTheme="outline" /><span class="!hidden sm:inline">განახლება</span>
@@ -80,9 +82,15 @@
       <thead>
         <tr>
           <th>თარიღი</th>
-          <th>მაქსიმუმი</th>
-          <th>მინიმუმი</th>
-          <th>ნალექი (მმ)</th>
+          <th>
+            <span class="sm:hidden">მაქს.</span>
+            <span class="hidden sm:inline">მაქსიმუმი</span>
+          </th>
+          <th>
+            <span class="sm:hidden">მინ.</span>
+            <span class="hidden sm:inline">მინიმუმი</span>
+          </th>
+          <th>ნალექი<span class="hidden sm:inline ml-1">(მმ)</span></th>
         </tr>
       </thead>
       <tbody>
