@@ -59,3 +59,34 @@ html.dark input:is(:-webkit-autofill, :autofill) {
     padding-inline: 10px;
   }
 }
+
+/* snow */
+.snow {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -10px;
+  border-radius: 50%;
+  background: #e0f2fe;
+  opacity: 0.9;
+  box-shadow: 0 0 4px rgb(56 189 248 / 0.8);
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  to {
+    transform: translate(var(--drift), 105vh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow {
+    display: none;
+  }
+}

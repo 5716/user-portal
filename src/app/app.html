@@ -1,3 +1,19 @@
+@if (snowOn) {
+  <div class="snow" aria-hidden="true">
+    @for (f of flakes; track $index) {
+      <span
+        class="snowflake"
+        [style.left.%]="f.left"
+        [style.width.px]="f.size"
+        [style.height.px]="f.size"
+        [style.animation-duration.s]="f.duration"
+        [style.animation-delay.s]="f.delay"
+        [style.--drift]="f.drift + 'px'"
+      ></span>
+    }
+  </div>
+}
+
 @if (loadingSpinner.count() > 0) {
   <div
     class="fixed inset-0 z-[2000] flex flex-col items-center justify-center gap-3 cursor-progress"

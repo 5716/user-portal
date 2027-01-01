@@ -18,4 +18,14 @@ export class App {
   protected auth = inject(Auth);
   protected loadingSpinner = inject(LoadingSpinner);
   private theme = inject(Theme);
+
+  // Snow
+  protected readonly snowOn = [11, 0].includes(new Date().getMonth());
+  protected readonly flakes = Array.from({ length: 24 }, () => ({
+    left: Math.random() * 100,
+    size: 4 + Math.random() * 5,
+    duration: 8 + Math.random() * 10,
+    delay: -Math.random() * 15,
+    drift: (Math.random() - 0.5) * 80,
+  }));
 }
